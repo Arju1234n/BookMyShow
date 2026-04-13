@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://bookmyshow-backend-r91v.onrender.com',
+  baseURL: 'http://localhost:5000',
 });
 
 // Attach token to every request

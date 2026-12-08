@@ -25,14 +25,22 @@ export default function AdminLogin() {
   };
 
   const handleDemoLogin = async () => {
-    const demoEmail = 'admin@cinebook.com';
-    const demoPassword = 'password123';
-    setEmail(demoEmail);
-    setPassword(demoPassword);
     setError('');
     setLoading(true);
 
-    const res = await login({ email: demoEmail, password: demoPassword });
+    const demoAccounts = [
+      { email: 'admin@cinebook.com', password: 'password123' },
+      { email: 'admin@bookmyshow.com', password: 'password123' },
+    ];
+
+    let res = { success: false, message: 'Login failed' };
+    for (const creds of demoAccounts) {
+      setEmail(creds.email);
+      setPassword(creds.password);
+      res = await login(creds);
+      if (res.success) break;
+    }
+
     if (res.success) {
       navigate('/');
     } else {

@@ -1,7 +1,11 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://book-my-show-backend-bejg.vercel.app',
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    (import.meta.env.DEV
+      ? 'http://localhost:5000'
+      : 'https://book-my-show-backend-bejg.vercel.app'),
 });
 
 // Attach token to every request

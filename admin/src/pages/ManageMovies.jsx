@@ -74,10 +74,11 @@ export default function ManageMovies() {
       try {
         const uploadData = new FormData();
         uploadData.append('poster', imageFile);
-        const uploadRes = await api.post('/upload', uploadData, {
-          headers: { 'Content-Type': 'multipart/form-data' }
-        });
-        finalPosterUrl = api.defaults.baseURL + uploadRes.data.imageUrl;
+        const uploadRes = await api.post('/upload', uploadData);
+        const uploadedUrl = uploadRes.data.imageUrl || '';
+        finalPosterUrl = uploadedUrl.startsWith('http')
+          ? uploadedUrl
+          : `${api.defaults.baseURL}${uploadedUrl}`;
       } catch (err) {
         setError(err.response?.data?.error || 'Failed to upload picture');
         return;

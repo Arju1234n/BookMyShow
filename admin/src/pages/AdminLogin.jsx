@@ -72,26 +72,24 @@ export default function AdminLogin() {
           <button type="submit" className="btn-primary" disabled={loading}>
             {loading ? 'Authenticating...' : 'Login to Dashboard'}
           </button>
-          {import.meta.env.DEV && (
-            <button
-              type="button"
-              onClick={handleDemoLogin}
-              disabled={loading}
-              style={{
-                width: '100%',
-                marginTop: '10px',
-                padding: '10px 16px',
-                borderRadius: '8px',
-                border: '1px solid rgba(255,255,255,0.18)',
-                background: 'rgba(255,255,255,0.06)',
-                color: '#e5e7eb',
-                cursor: 'pointer',
-                fontWeight: 500,
-              }}
-            >
-              Quick Admin Login (Dev)
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={handleDemoLogin}
+            disabled={loading}
+            style={{
+              width: '100%',
+              marginTop: '10px',
+              padding: '10px 16px',
+              borderRadius: '8px',
+              border: '1px solid rgba(255,255,255,0.18)',
+              background: 'rgba(255,255,255,0.06)',
+              color: '#e5e7eb',
+              cursor: 'pointer',
+              fontWeight: 500,
+            }}
+          >
+            Demo Admin Login
+          </button>
         </form>
       </div>
     </div>

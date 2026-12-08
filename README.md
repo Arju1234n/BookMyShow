@@ -4,6 +4,12 @@
 >
 > A full-stack web application enabling users to browse movies, view showtimes, select seats, make payments, and receive digital tickets — all managed through a dedicated admin panel.
 
+## 🌐 Live Project Links
+
+- **Customer Website:** https://cinebook-user.netlify.app
+- **Admin Panel:** https://cinebook-admin.netlify.app
+- **GitHub Repository:** https://github.com/Arju1234n/CineBook-Full-Stack-Movie-Ticket-Booking-Theatre-Management-System
+
 ---
 
 ## 📌 Problem Statement

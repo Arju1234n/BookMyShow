@@ -1,0 +1,15 @@
+{
+  "short_name": "CineBook",
+  "name": "CineBook — A Smart Movie Ticket Booking Platform",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#e23744",
+  "background_color": "#0d0f17"
+}

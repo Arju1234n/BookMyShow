@@ -27,7 +27,7 @@ export default function AdminLogin() {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h2 className="auth-title">Admin Portal</h2>
+        <h2 className="auth-title">CineBook Admin Portal</h2>
         
         {error && <div className="error-msg">{error}</div>}
 
@@ -38,7 +38,7 @@ export default function AdminLogin() {
               type="email" 
               value={email} 
               onChange={(e) => setEmail(e.target.value)} 
-              placeholder="admin@bookmyshow.com"
+              placeholder="admin@cinebook.com"
               required 
             />
           </div>

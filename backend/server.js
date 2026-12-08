@@ -7,6 +7,7 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const { errorHandler, notFound } = require('./middleware/errorMiddleware');
 const db = require('./db');
+const { connectDB } = require('./db');
 
 // ─── Route Imports ───────────────────────────────────────────────
 const authRoutes = require('./Routes/authRoutes');
@@ -33,12 +34,28 @@ app.use(bodyParser.json({ limit: '10kb' }));    // Parse JSON, limit body size
 app.use(helmet.crossOriginResourcePolicy({ policy: "cross-origin" })); // Allow images to be viewed cross-origin
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // serve static images
 
+// ─── Ensure DB is connected (for serverless environments) ────────
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (err) {
+        res.status(500).json({ error: 'Database connection failed' });
+    }
+});
+
 // ─── Health Check ────────────────────────────────────────────────
 app.get('/', (req, res) => {
+    const mongoose = require('mongoose');
     res.status(200).json({
         status: 'success',
         message: 'Book My Show Backend is running.',
-        version: '1.0.0'
+        version: '1.0.0',
+        db_status: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+        env_check: {
+            MONGO_URI: process.env.MONGO_URI ? 'SET' : 'NOT SET',
+            JWT_SECRET: process.env.JWT_SECRET ? 'SET' : 'NOT SET'
+        }
     });
 });
 
@@ -63,3 +80,6 @@ app.use(errorHandler);
 app.listen(PORT, () => {
     console.log(`Server is running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
 });
+
+// Export for Vercel serverless deployment
+module.exports = app;

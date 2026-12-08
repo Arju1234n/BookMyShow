@@ -25,7 +25,7 @@ export default function Layout() {
         <div className="sidebar-header">
           <h2 className="sidebar-title">
             <Ticket className="text-accent" size={28} />
-            BookMyShow
+            CineBook
           </h2>
         </div>
         

@@ -1,6 +1,8 @@
-# 🎬 BookMyShow — Online Movie Ticket Booking System
+# 🎬 CineBook — Smart Movie Ticket Booking & Theatre Management Platform
 
-> A full-stack web application that replicates the core functionality of BookMyShow, enabling users to browse movies, view showtimes, select seats, make payments, and receive digital tickets — all managed through a dedicated admin panel.
+> **Your Movies. Your Seats. Your Experience.**
+>
+> A full-stack web application enabling users to browse movies, view showtimes, select seats, make payments, and receive digital tickets — all managed through a dedicated admin panel.
 
 ---
 
@@ -8,7 +10,7 @@
 
 In the current era of digital entertainment, moviegoers face challenges with manual ticket purchasing — long queues at counters, unavailability of preferred seats, and no real-time show information. Theatre managers, on the other hand, struggle with manual record-keeping of bookings, payments, and occupancy tracking.
 
-**BookMyShow** solves these problems by providing:
+**CineBook** solves these problems by providing:
 
 - **For Users**: A seamless digital platform to browse movies, check showtimes across theatres, interactively select seats, make secure payments, and receive QR-code-enabled digital tickets.
 - **For Admins**: A powerful dashboard to manage movies, theatres, show schedules, view all bookings, and monitor platform statistics in real-time.
@@ -542,8 +544,8 @@ const seats = rows.flatMap((row) =>
 
 ### 1. Clone the Repository
 ```bash
-git clone <repository-url>
-cd Book-My-Show
+git clone https://github.com/Arju1234n/CineBook-Full-Stack-Movie-Ticket-Booking-Theatre-Management-System.git
+cd CineBook-Full-Stack-Movie-Ticket-Booking-Theatre-Management-System
 ```
 
 ### 2. Database Setup
@@ -629,8 +631,21 @@ Book-My-Show/
 │       ├── components/ (Layout)      # Sidebar layout
 │       └── contexts/   (AuthContext) # Admin auth state
 │
+├── docs/                             # Engineering Audit & Upgrade Docs
+│   ├── PROJECT_AUDIT.md              # Phase 1 codebase & security audit
+│   ├── IMPLEMENTATION_PLAN.md        # 10-phase upgrade roadmap
+│   └── UPDATED_ARCHITECTURE.md       # Target CineBook system architecture
+│
 └── README.md                         # This file
 ```
+
+---
+
+## 📋 Engineering Upgrade Documentation
+
+- [Project Audit](docs/PROJECT_AUDIT.md)
+- [Implementation Plan](docs/IMPLEMENTATION_PLAN.md)
+- [Updated Architecture](docs/UPDATED_ARCHITECTURE.md)
 
 ---
 
